@@ -1,0 +1,138 @@
+<FeatureManifest xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://schemas.microsoft.com/embedded/2004/10/ImageUpdate" Revision="1" SchemaVersion="1.3">
+    <Drivers>
+        <BaseDriverPackages>
+            <!-- Enhanced Touch and Input Drivers for Windows 12 -->
+            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Hardware\HARDWARE.INPUT.SYNAPTICS_RMI4_F12_WIN12" Name="SynapticsHid01_win12.inf" ID="SynapticsHid01_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Hardware\HARDWARE.INPUT.SYNAPTICS_RMI4_F12_WIN12" Name="SynapticsHid02_win12.inf" ID="SynapticsHid02_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Hardware\HARDWARE.INPUT.SYNAPTICS_RMI4_F12_WIN12" Name="SynapticsHid03_win12.inf" ID="SynapticsHid03_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Hardware\HARDWARE.INPUT.SYNAPTICS_RMI4_F12_WIN12" Name="SynapticsHid04_win12.inf" ID="SynapticsHid04_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Hardware\HARDWARE.INPUT.SYNAPTICS_RMI4_F12_WIN12" Name="SynapticsSettings_win12.inf" ID="SynapticsSettings_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Hardware\HARDWARE.INPUT.SYNAPTICS_RMI4_F12_WIN12" Name="SynapticsTouch_win12.inf" ID="SynapticsTouch_win12"/>
+            
+            <!-- Base System Support for Windows 12 -->
+            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.BASE\Settings\Version" Name="win12releaseversion.inf" ID="win12releaseversion"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.BASE\Setup" Name="desktopsetup_win12.inf" ID="desktopsetup_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.BASE\Signature" Name="desktopsignature_win12.inf" ID="desktopsignature_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.EXTRAS\Source\Applications" Name="spapps_win12.inf" ID="spapps_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.MMO_EXTRAS\Source\Applications" Name="oemapps_win12.inf" ID="oemapps_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.MMO_EXTRAS\Source\Customizations\MTP" Name="MTPOEM_win12.inf" ID="MTPOEM_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.MMO_EXTRAS\Source\Customizations\OSCustomizations" Name="ihvoscustomizations_win12.inf" ID="ihvoscustomizations_win12"/>
+            
+            <!-- Enhanced Display Dock Support for Windows 12 -->
+            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.MMO_EXTRAS\Source\Settings" Name="displaydock_win12.inf" ID="displaydock_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.MMO_EXTRAS\Source\Tools\Dock" Name="displaydockflyout_win12.inf" ID="displaydockflyout_win12"/>
+            
+            <!-- Enhanced Mobile Bridge Services for Windows 12 -->
+            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.MOBILE_BRIDGE\Services\FMRadio" Name="FM Radio Interface_win12.inf" ID="FM Radio Interface_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.MOBILE_BRIDGE\Services\MobileBridge" Name="MMODeviceProvisioningPartitionService_win12.inf" ID="MMODeviceProvisioningPartitionService_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.MOBILE_BRIDGE\Services\MobileBridge" Name="MobileAmbientLightService_win12.inf" ID="MobileAmbientLightService_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.MOBILE_BRIDGE\Services\MobileBridge" Name="MobileFrequencyModulationService_win12.inf" ID="MobileFrequencyModulationService_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.MOBILE_BRIDGE\Services\MobileBridge" Name="QualcommLegacyAdrenoInitializationService_win12.inf" ID="QualcommLegacyAdrenoInitializationService_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.MOBILE_BRIDGE\Services\MobileBridgeUser" Name="MMOPanelColorProfileService_win12.inf" ID="MMOPanelColorProfileService_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.MOBILE_BRIDGE\Services\MobileBridgeUser" Name="MobileAutoRotationService_win12.inf" ID="MobileAutoRotationService_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.MOBILE_BRIDGE\Services\MobileBridgeUser" Name="MobileHapticsService_win12.inf" ID="MobileHapticsService_win12"/>
+            
+            <!-- Enhanced Mobile Components for Windows 12 -->
+            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.MOBILE_COMPONENTS\Source\Services\MTP" Name="MTPDesktop_win12.inf" ID="MTPDesktop_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.MOBILE_COMPONENTS\Source\Settings\System" Name="phonent_win12.inf" ID="phonent_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.MOBILE_COMPONENTS\Source\Settings\USBFn" Name="usbdefaults_win12.inf" ID="usbdefaults_win12"/>
+            
+            <!-- Enhanced Mobile RIL for Windows 12 -->
+            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.MOBILE_RIL_EXTRAS\EMBDeviceMetadata" Name="EMBDeviceMetadata_win12.inf" ID="EMBDeviceMetadata_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.MOBILE_RIL\AudioCoreExt" Name="AudioCoreExt_win12.inf" ID="AudioCoreExt_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.MOBILE_RIL\EMB" Name="emb_win12.inf" ID="emb_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.MOBILE_RIL\WindowsPhone" Name="WindowsPhone_win12.inf" ID="WindowsPhone_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\ANYSOC\Support\Desktop\SUPPORT.DESKTOP.POST_UPGRADE_ENABLEMENT" Name="postupgrade_win12.inf" ID="postupgrade_win12"/>
+            
+            <!-- Enhanced Device Drivers for Windows 12 -->
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Device\DEVICE.SOC_QC899X.TALKMAN_DESKTOP" Name="talkman_monitor_win12.inf" ID="talkman_monitor_win12"/>
+            
+            <!-- Enhanced Audio Drivers for Windows 12 -->
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Device\DEVICE.SOC_QC899X.TALKMAN\Drivers\Audio\ACSP" Name="talkman_qcacsp_wp8992.inf" ID="talkman_qcacsp_wp8992"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Device\DEVICE.SOC_QC899X.TALKMAN\Drivers\Audio\AUD" Name="talkman_qcaud8992_win12.inf" ID="talkman_qcaud8992_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Device\DEVICE.SOC_QC899X.TALKMAN\Drivers\Audio\AUDDEV" Name="talkman_qcauddev_wp8992_win12.inf" ID="talkman_qcauddev_wp8992_win12"/>
+            
+            <!-- Enhanced Battery Management for Windows 12 -->
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Device\DEVICE.SOC_QC899X.TALKMAN\Drivers\Battery" Name="talkman_qcbattmngr8992_win12.inf" ID="talkman_qcbattmngr8992_win12"/>
+            
+            <!-- Enhanced Bluetooth Connectivity for Windows 12 -->
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Device\DEVICE.SOC_QC899X.TALKMAN\Drivers\Bluetooth" Name="talkman_qcbtuart8992_win12.inf" ID="talkman_qcbtuart8992_win12"/>
+            
+            <!-- Enhanced Graphics Drivers for Windows 12 -->
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Device\DEVICE.SOC_QC899X.TALKMAN\Drivers\Graphics\DX" Name="talkman_qcdx_ffu8992_win12.inf" ID="talkman_qcdx_ffu8992_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Device\DEVICE.SOC_QC899X.TALKMAN\Drivers\Graphics\OEMPANEL" Name="talkman_oempanel_win12.inf" ID="talkman_oempanel_win12"/>
+            
+            <!-- Enhanced Sensor Drivers for Windows 12 -->
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Device\DEVICE.SOC_QC899X.TALKMAN\Drivers\Sensors" Name="talkman_alsprxalphamon_win12.inf" ID="talkman_alsprxalphamon_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Device\DEVICE.SOC_QC899X.TALKMAN\Drivers\Subsystems" Name="qcsubsys_ffu8992_win12.inf" ID="qcsubsys_ffu8992_win12"/>
+            
+            <!-- Enhanced Touch Drivers for Windows 12 -->
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Device\DEVICE.SOC_QC899X.TALKMAN\Drivers\Touch" Name="talkman_SynapticsTouch_win12.inf" ID="talkman_SynapticsTouch_win12"/>
+            
+            <!-- Enhanced WLAN Drivers for Windows 12 -->
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Device\DEVICE.SOC_QC899X.TALKMAN\Drivers\WLAN" Name="talkman_qcwlan_extdrv8992_win12.inf" ID="talkman_qcwlan_extdrv8992_win12"/>
+            
+            <!-- Enhanced Settings for Windows 12 -->
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Device\DEVICE.SOC_QC899X.TALKMAN\Settings" Name="devicestage_win12.inf" ID="devicestage_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Device\DEVICE.SOC_QC899X.TALKMAN\Settings" Name="oled_win12.inf" ID="oled_win12"/>
+            
+            <!-- Enhanced Graphics Setup for Windows 12 -->
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Graphics\GRAPHICS.SOC_QC899X.MMO_DESKTOP_WIN12\Scripts" Name="mmographicssetup_win12.inf" ID="mmographicssetup_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Graphics\GRAPHICS.SOC_QC899X.MMO_DESKTOP_WIN12\Source\Graphics" Name="PanelResources_win12.inf" ID="PanelResources_win12"/>
+            
+            <!-- Enhanced Camera Drivers for Windows 12 -->
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Hardware\HARDWARE.CAMERA.MMO_8992_WIN12\Drivers\Camera\Authentication" Name="CameraAuthDriver_arm_win12.inf" ID="CameraAuthDriver_arm_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Hardware\HARDWARE.CAMERA.MMO_8992_WIN12\Drivers\Camera\Core" Name="qccamcore8992_win12.inf" ID="qccamcore8992_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Hardware\HARDWARE.CAMERA.MMO_8992_WIN12\Drivers\Camera\Flash\Rear" Name="qccamflash8992_win12.inf" ID="qccamflash8992_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Hardware\HARDWARE.CAMERA.MMO_8992_WIN12\Drivers\Camera\Flash\Tertiary" Name="qccamflashtertiary8992_win12.inf" ID="qccamflashtertiary8992_win12"/>
+            
+            <!-- Enhanced Platform Drivers for Windows 12 -->
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Platform\PLATFORM.SOC_QC899X.BASE_WIN12\Source\Drivers\Cellular\RemoteFS" Name="qcremotefs_wp8992_win12.inf" ID="qcremotefs_wp8992_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Platform\PLATFORM.SOC_QC899X.BASE_WIN12\Source\Drivers\Cellular\RevRmNet" Name="qcrevrmnet_win12.inf" ID="qcrevrmnet_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Platform\PLATFORM.SOC_QC899X.BASE_WIN12\Source\Drivers\Cellular\RmNetBridge" Name="qcrmnetbridge8992_win12.inf" ID="qcrmnetbridge8992_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Platform\PLATFORM.SOC_QC899X.BASE_WIN12\Source\Drivers\FMRadio" Name="qcfmsltransport8992_win12.inf" ID="qcfmsltransport8992_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Platform\PLATFORM.SOC_QC899X.BASE_WIN12\Source\Drivers\Graphics" Name="qcdx_ffu8992_win12.inf" ID="qcdx_ffu8992_win12"/>
+            
+            <!-- Enhanced USB Drivers for Windows 12 -->
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Platform\PLATFORM.SOC_QC899X.BASE_WIN12\Source\Drivers\USBFn" Name="QcUsbFn8992_win12.inf" ID="QcUsbFn8992_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Platform\PLATFORM.SOC_QC899X.BASE_WIN12\Source\Drivers\USBFn" Name="QcUsbFnSsFilter8992_win12.inf" ID="QcUsbFnSsFilter8992_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Platform\PLATFORM.SOC_QC899X.BASE_WIN12\Source\Drivers\USBFn" Name="ufnserialcomposite_win12.inf" ID="ufnserialcomposite_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Platform\PLATFORM.SOC_QC899X.BASE_WIN12\Source\Drivers\USBHost" Name="qcxhcifilter8992_win12.inf" ID="qcxhcifilter8992_win12"/>
+            
+            <!-- Enhanced Haptics for Windows 12 -->
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Platform\PLATFORM.SOC_QC899X.BASE_WIN12\Source\Drivers\VibrationMotor" Name="qchwnhaptics8992_win12.inf" ID="qchwnhaptics8992_win12"/>
+            
+            <!-- Enhanced Extensions for Windows 12 -->
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Platform\PLATFORM.SOC_QC899X.BASE_WIN12\Source\Extensions" Name="qcadsprpcextension8992_win12.inf" ID="qcadsprpcextension8992_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Platform\PLATFORM.SOC_QC899X.BASE_WIN12\Source\Extensions" Name="qcamssextension8992_win12.inf" ID="qcamssextension8992_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Platform\PLATFORM.SOC_QC899X.BASE_WIN12\Source\Extensions" Name="qcfmsltransportextension8992_win12.inf" ID="qcfmsltransportextension8992_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Platform\PLATFORM.SOC_QC899X.BASE_WIN12\Source\Extensions" Name="qcgnssextension8992_win12.inf" ID="qcgnssextension8992_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Platform\PLATFORM.SOC_QC899X.BASE_WIN12\Source\Extensions" Name="qcpepextension8992_win12.inf" ID="qcpepextension8992_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Platform\PLATFORM.SOC_QC899X.BASE_WIN12\Source\Extensions" Name="qcremoteatextension8992_win12.inf" ID="qcremoteatextension8992_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Platform\PLATFORM.SOC_QC899X.BASE_WIN12\Source\Extensions" Name="qcwlanextension8992_win12.inf" ID="qcwlanextension8992_win12"/>
+            
+            <!-- Enhanced Cellular Libraries for Windows 12 -->
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Platform\PLATFORM.SOC_QC899X.BASE_WIN12\Source\Libraries\Cellular" Name="qcims8992_win12.inf" ID="qcims8992_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Platform\PLATFORM.SOC_QC899X.BASE_WIN12\Source\Libraries\Cellular" Name="qcimssink_mbb_ext8992_win12.inf" ID="qcimssink_mbb_ext8992_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Platform\PLATFORM.SOC_QC899X.BASE_WIN12\Source\Libraries\Cellular" Name="qcimssrc_mbb_ext8992_win12.inf" ID="qcimssrc_mbb_ext8992_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Platform\PLATFORM.SOC_QC899X.BASE_WIN12\Source\Libraries\Cellular" Name="qcssd8992_win12.inf" ID="qcssd8992_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Platform\PLATFORM.SOC_QC899X.BASE_WIN12\Source\Libraries\Cellular" Name="qcWMRil8992_win12.inf" ID="qcWMRil8992_win12"/>
+            
+            <!-- Enhanced Services for Windows 12 -->
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Platform\PLATFORM.SOC_QC899X.BASE_WIN12\Source\Services\Audio" Name="libadsprpc_win12.inf" ID="libadsprpc_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Platform\PLATFORM.SOC_QC899X.BASE_WIN12\Source\Services\Cellular" Name="qcImsDataDaemon8992_win12.inf" ID="qcImsDataDaemon8992_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Platform\PLATFORM.SOC_QC899X.BASE_WIN12\Source\Services\Cellular" Name="qcImsQMIDaemon8992_win12.inf" ID="qcImsQMIDaemon8992_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Platform\PLATFORM.SOC_QC899X.BASE_WIN12\Source\Services\Cellular" Name="qcimsRTPSvc8992_win12.inf" ID="qcimsRTPSvc8992_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Platform\PLATFORM.SOC_QC899X.BASE_WIN12\Source\Services\Cellular" Name="qcimsVTWNIsvc8992_win12.inf" ID="qcimsVTWNIsvc8992_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Platform\PLATFORM.SOC_QC899X.BASE_WIN12\Source\Services\Cellular" Name="qcremoteatsrvc8992_win12.inf" ID="qcremoteatsrvc8992_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Platform\PLATFORM.SOC_QC899X.BASE_WIN12\Source\Services\Shutdown" Name="qcshutdownsvc8992_win12.inf" ID="qcshutdownsvc8992_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Platform\PLATFORM.SOC_QC899X.BASE_WIN12\Source\Services\WLAN" Name="qcwifinotifiersrvc8992_win12.inf" ID="qcwifinotifiersrvc8992_win12"/>
+            
+            <!-- New AI Features for Windows 12 -->
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Platform\PLATFORM.SOC_QC899X.WIN12_AI\Source\Services\AI" Name="qcaisvc8992_win12.inf" ID="qcaisvc8992_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Platform\PLATFORM.SOC_QC899X.WIN12_AI\Source\Drivers\AI" Name="qcai8992_win12.inf" ID="qcai8992_win12"/>
+            <DriverPackageFile Path="$(mspackageroot)\components\QC899X\Platform\PLATFORM.SOC_QC899X.WIN12_AI\Source\Extensions" Name="qcaiextension8992_win12.inf" ID="qcaiextension8992_win12"/>
+        </BaseDriverPackages>
+    </Drivers>
+</FeatureManifest>
+
