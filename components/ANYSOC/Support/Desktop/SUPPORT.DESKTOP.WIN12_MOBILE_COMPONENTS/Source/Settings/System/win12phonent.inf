@@ -1,0 +1,91 @@
+;
+; Windows 12 Phone NT
+;
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = System
+ClassGuid   = {4D36E97D-E325-11CE-BFC1-08002BE10318}
+Provider    = %IHV%
+DriverVer   = 08/15/2025,1.0.0.0
+CatalogFile = win12phonent.cat
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+System32_Dir = 11
+PhoneNT_Dir = 11, "\drivers\PhoneNT"
+
+[SourceDisksNames]
+0 = %DiskId1%
+
+[SourceDisksFiles]
+win12phonent.dll = 0,,
+win12phoneservice.dll = 0,,
+win12phoneconfig.xml = 0,,
+
+;*****************************************
+; Windows 12 Phone NT Install Section
+;*****************************************
+
+[Manufacturer]
+%StdMfg% = Standard,NTARM64
+
+[Standard.NTARM64]
+%DeviceDesc% = Win12PhoneNT_Install, ACPI\MSHW1012
+
+[Win12PhoneNT_Install.NT]
+CopyFiles = System32_Files
+CopyFiles = PhoneNT_Files
+AddReg = Win12PhoneNT_AddReg
+
+[System32_Files]
+win12phonent.dll
+win12phoneservice.dll
+
+[PhoneNT_Files]
+win12phoneconfig.xml
+
+[Win12PhoneNT_AddReg]
+; Windows 12 Phone NT Settings
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\PhoneNT", "Enabled", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\PhoneNT", "ConfigPath", 0x0000000, "%11%\drivers\PhoneNT\win12phoneconfig.xml"
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\PhoneNT", "ServicePath", 0x0000000, "%11%\win12phoneservice.dll"
+
+; Windows 12 Phone NT Features
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\PhoneNT\Features", "CallService", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\PhoneNT\Features", "SMSService", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\PhoneNT\Features", "ContactsService", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\PhoneNT\Features", "VoicemailService", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\PhoneNT\Features", "EmergencyService", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\PhoneNT\Features", "VideoCallService", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\PhoneNT\Features", "RCSService", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\PhoneNT\Features", "VoLTEService", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\PhoneNT\Features", "5GService", 0x00010001, 1
+
+; Windows 12 Phone NT Device Settings
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\PhoneNT\Device", "IMEI", 0x0000000, ""
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\PhoneNT\Device", "ICCID", 0x0000000, ""
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\PhoneNT\Device", "PhoneNumber", 0x0000000, ""
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\PhoneNT\Device", "NetworkOperator", 0x0000000, ""
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\PhoneNT\Device", "NetworkType", 0x0000000, ""
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\PhoneNT\Device", "SignalStrength", 0x00010001, 0
+
+[Win12PhoneNT_Install.NT.Services]
+AddService = Win12PhoneNT, 0x00000002, Win12PhoneNT_Service_Inst
+
+[Win12PhoneNT_Service_Inst]
+DisplayName    = %Win12PhoneNT.SVCDESC%
+ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
+StartType      = 3               ; SERVICE_DEMAND_START
+ErrorControl   = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %13%\win12phonent.dll
+LoadOrderGroup = Extended Base
+
+[Strings]
+IHV                    = "Windows 12 ARM64 Project"
+StdMfg                 = "Windows 12 ARM64 Project"
+DiskId1                = "Windows 12 Phone NT Installation Disk #1"
+DeviceDesc             = "Windows 12 Phone NT"
+Win12PhoneNT.SVCDESC   = "Windows 12 Phone NT Service"
+

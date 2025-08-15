@@ -1,0 +1,111 @@
+;
+; Windows 12 Windows Phone
+;
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = System
+ClassGuid   = {4D36E97D-E325-11CE-BFC1-08002BE10318}
+Provider    = %IHV%
+DriverVer   = 08/15/2025,1.0.0.0
+CatalogFile = Win12WindowsPhone.cat
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+System32_Dir = 11
+WindowsPhone_Dir = 11, "\drivers\WindowsPhone"
+Resources_Dir = 11, "\drivers\WindowsPhone\Resources"
+
+[SourceDisksNames]
+0 = %DiskId1%
+
+[SourceDisksFiles]
+win12windowsphone.dll = 0,,
+win12phoneservice.dll = 0,,
+win12phoneconfig.xml = 0,,
+win12phoneresources.dll = 0,,
+win12phonearm64.dll = 0,,
+
+;*****************************************
+; Windows 12 Windows Phone Install Section
+;*****************************************
+
+[Manufacturer]
+%StdMfg% = Standard,NTARM64
+
+[Standard.NTARM64]
+%DeviceDesc% = Win12WindowsPhone_Install, ACPI\MSHW1016
+
+[Win12WindowsPhone_Install.NT]
+CopyFiles = System32_Files
+CopyFiles = WindowsPhone_Files
+CopyFiles = Resources_Files
+AddReg = Win12WindowsPhone_AddReg
+
+[System32_Files]
+win12windowsphone.dll
+win12phoneservice.dll
+win12phonearm64.dll
+
+[WindowsPhone_Files]
+win12phoneconfig.xml
+
+[Resources_Files]
+win12phoneresources.dll
+
+[Win12WindowsPhone_AddReg]
+; Windows 12 Windows Phone Settings
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsPhone", "Enabled", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsPhone", "ConfigPath", 0x0000000, "%11%\drivers\WindowsPhone\win12phoneconfig.xml"
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsPhone", "ServicePath", 0x0000000, "%11%\win12phoneservice.dll"
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsPhone", "ResourcesPath", 0x0000000, "%11%\drivers\WindowsPhone\Resources\win12phoneresources.dll"
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsPhone", "ARM64Path", 0x0000000, "%11%\win12phonearm64.dll"
+
+; Windows 12 Windows Phone Features
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsPhone\Features", "CallService", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsPhone\Features", "SMSService", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsPhone\Features", "ContactsService", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsPhone\Features", "CalendarService", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsPhone\Features", "EmailService", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsPhone\Features", "PhotosService", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsPhone\Features", "MusicService", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsPhone\Features", "VideoService", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsPhone\Features", "MapsService", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsPhone\Features", "WeatherService", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsPhone\Features", "NewsService", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsPhone\Features", "SportsService", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsPhone\Features", "FinanceService", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsPhone\Features", "GamesService", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsPhone\Features", "StoreService", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsPhone\Features", "CortanaService", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsPhone\Features", "CopilotService", 0x00010001, 1
+
+; Windows 12 Windows Phone UI Settings
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsPhone\UI", "Theme", 0x0000000, "Light"
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsPhone\UI", "AccentColor", 0x00010001, 0xFF0078D7
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsPhone\UI", "BackgroundImage", 0x0000000, "%24%\Windows\Web\Wallpaper\Windows12\win12wallpaper1.jpg"
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsPhone\UI", "LockScreenImage", 0x0000000, "%24%\Windows\Web\Wallpaper\Windows12\win12wallpaper2.jpg"
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsPhone\UI", "StartScreenLayout", 0x00010001, 0
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsPhone\UI", "TileSize", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsPhone\UI", "ShowStatusBar", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsPhone\UI", "ShowNavigationBar", 0x00010001, 1
+
+[Win12WindowsPhone_Install.NT.Services]
+AddService = Win12WindowsPhone, 0x00000002, Win12WindowsPhone_Service_Inst
+
+[Win12WindowsPhone_Service_Inst]
+DisplayName    = %Win12WindowsPhone.SVCDESC%
+ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
+StartType      = 3               ; SERVICE_DEMAND_START
+ErrorControl   = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %13%\win12windowsphone.dll
+LoadOrderGroup = Extended Base
+
+[Strings]
+IHV                    = "Windows 12 ARM64 Project"
+StdMfg                 = "Windows 12 ARM64 Project"
+DiskId1                = "Windows 12 Windows Phone Installation Disk #1"
+DeviceDesc             = "Windows 12 Windows Phone"
+Win12WindowsPhone.SVCDESC = "Windows 12 Windows Phone Service"
+

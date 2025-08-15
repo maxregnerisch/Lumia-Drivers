@@ -1,0 +1,95 @@
+;
+; Windows 12 EMB
+;
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = System
+ClassGuid   = {4D36E97D-E325-11CE-BFC1-08002BE10318}
+Provider    = %IHV%
+DriverVer   = 08/15/2025,1.0.0.0
+CatalogFile = win12emb.cat
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+System32_Dir = 11
+EMB_Dir = 11, "\drivers\EMB"
+
+[SourceDisksNames]
+0 = %DiskId1%
+
+[SourceDisksFiles]
+win12emb.dll = 0,,
+win12embservice.dll = 0,,
+win12embconfig.xml = 0,,
+win12embarm64.dll = 0,,
+
+;*****************************************
+; Windows 12 EMB Install Section
+;*****************************************
+
+[Manufacturer]
+%StdMfg% = Standard,NTARM64
+
+[Standard.NTARM64]
+%DeviceDesc% = Win12EMB_Install, ACPI\MSHW1015
+
+[Win12EMB_Install.NT]
+CopyFiles = System32_Files
+CopyFiles = EMB_Files
+AddReg = Win12EMB_AddReg
+
+[System32_Files]
+win12emb.dll
+win12embservice.dll
+win12embarm64.dll
+
+[EMB_Files]
+win12embconfig.xml
+
+[Win12EMB_AddReg]
+; Windows 12 EMB Settings
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\EMB", "Enabled", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\EMB", "ConfigPath", 0x0000000, "%11%\drivers\EMB\win12embconfig.xml"
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\EMB", "ServicePath", 0x0000000, "%11%\win12embservice.dll"
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\EMB", "ARM64Path", 0x0000000, "%11%\win12embarm64.dll"
+
+; Windows 12 EMB Features
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\EMB\Features", "CallService", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\EMB\Features", "SMSService", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\EMB\Features", "DataService", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\EMB\Features", "EmergencyService", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\EMB\Features", "VoLTEService", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\EMB\Features", "5GService", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\EMB\Features", "RCSService", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\EMB\Features", "eSIMService", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\EMB\Features", "DualSIMService", 0x00010001, 1
+
+; Windows 12 EMB Network Settings
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\EMB\Network", "APN", 0x0000000, ""
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\EMB\Network", "Username", 0x0000000, ""
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\EMB\Network", "Password", 0x0000000, ""
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\EMB\Network", "AuthType", 0x00010001, 0
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\EMB\Network", "IPType", 0x00010001, 0
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\EMB\Network", "RoamingEnabled", 0x00010001, 0
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\EMB\Network", "DataEnabled", 0x00010001, 1
+
+[Win12EMB_Install.NT.Services]
+AddService = Win12EMB, 0x00000002, Win12EMB_Service_Inst
+
+[Win12EMB_Service_Inst]
+DisplayName    = %Win12EMB.SVCDESC%
+ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
+StartType      = 3               ; SERVICE_DEMAND_START
+ErrorControl   = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %13%\win12emb.dll
+LoadOrderGroup = Extended Base
+
+[Strings]
+IHV                    = "Windows 12 ARM64 Project"
+StdMfg                 = "Windows 12 ARM64 Project"
+DiskId1                = "Windows 12 EMB Installation Disk #1"
+DeviceDesc             = "Windows 12 EMB"
+Win12EMB.SVCDESC       = "Windows 12 EMB Service"
+

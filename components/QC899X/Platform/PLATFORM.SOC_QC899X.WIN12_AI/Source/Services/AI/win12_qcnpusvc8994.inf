@@ -1,0 +1,91 @@
+;
+; Windows 12 Qualcomm NPU Service
+;
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = System
+ClassGuid   = {4D36E97D-E325-11CE-BFC1-08002BE10318}
+Provider    = %IHV%
+DriverVer   = 08/15/2025,1.0.0.0
+CatalogFile = win12_qcnpusvc8994.cat
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+System32_Dir = 11
+NPU_Dir = 11, "\drivers\NPU"
+
+[SourceDisksNames]
+0 = %DiskId1%
+
+[SourceDisksFiles]
+win12_qcnpusvc8994.dll = 0,,
+win12_qcnpuservice8994.dll = 0,,
+win12_qcnpuconfig8994.xml = 0,,
+
+;*****************************************
+; Windows 12 Qualcomm NPU Service Install Section
+;*****************************************
+
+[Manufacturer]
+%StdMfg% = Standard,NTARM64
+
+[Standard.NTARM64]
+%DeviceDesc% = Win12QCNPU_Install, ACPI\QCOM1019
+
+[Win12QCNPU_Install.NT]
+CopyFiles = System32_Files
+CopyFiles = NPU_Files
+AddReg = Win12QCNPU_AddReg
+
+[System32_Files]
+win12_qcnpusvc8994.dll
+win12_qcnpuservice8994.dll
+
+[NPU_Files]
+win12_qcnpuconfig8994.xml
+
+[Win12QCNPU_AddReg]
+; Windows 12 Qualcomm NPU Service Settings
+HKLM, "SOFTWARE\Qualcomm\Windows\NPU", "Enabled", 0x00010001, 1
+HKLM, "SOFTWARE\Qualcomm\Windows\NPU", "ConfigPath", 0x0000000, "%11%\drivers\NPU\win12_qcnpuconfig8994.xml"
+HKLM, "SOFTWARE\Qualcomm\Windows\NPU", "ServicePath", 0x0000000, "%11%\win12_qcnpuservice8994.dll"
+
+; Windows 12 Qualcomm NPU Service Features
+HKLM, "SOFTWARE\Qualcomm\Windows\NPU\Features", "HardwareAcceleration", 0x00010001, 1
+HKLM, "SOFTWARE\Qualcomm\Windows\NPU\Features", "PowerOptimization", 0x00010001, 1
+HKLM, "SOFTWARE\Qualcomm\Windows\NPU\Features", "ThermalManagement", 0x00010001, 1
+HKLM, "SOFTWARE\Qualcomm\Windows\NPU\Features", "DynamicPerformance", 0x00010001, 1
+HKLM, "SOFTWARE\Qualcomm\Windows\NPU\Features", "ModelCompression", 0x00010001, 1
+HKLM, "SOFTWARE\Qualcomm\Windows\NPU\Features", "QuantizationOptimization", 0x00010001, 1
+HKLM, "SOFTWARE\Qualcomm\Windows\NPU\Features", "LayerFusion", 0x00010001, 1
+HKLM, "SOFTWARE\Qualcomm\Windows\NPU\Features", "MemoryOptimization", 0x00010001, 1
+
+; Windows 12 Qualcomm NPU Service Performance
+HKLM, "SOFTWARE\Qualcomm\Windows\NPU\Performance", "MaxFrequency", 0x00010001, 1000
+HKLM, "SOFTWARE\Qualcomm\Windows\NPU\Performance", "MinFrequency", 0x00010001, 100
+HKLM, "SOFTWARE\Qualcomm\Windows\NPU\Performance", "PowerMode", 0x00010001, 2
+HKLM, "SOFTWARE\Qualcomm\Windows\NPU\Performance", "ThermalThreshold", 0x00010001, 80
+HKLM, "SOFTWARE\Qualcomm\Windows\NPU\Performance", "MemoryLimit", 0x00010001, 512
+HKLM, "SOFTWARE\Qualcomm\Windows\NPU\Performance", "PriorityLevel", 0x00010001, 1
+HKLM, "SOFTWARE\Qualcomm\Windows\NPU\Performance", "BoostDuration", 0x00010001, 5000
+
+[Win12QCNPU_Install.NT.Services]
+AddService = Win12QCNPU, 0x00000002, Win12QCNPU_Service_Inst
+
+[Win12QCNPU_Service_Inst]
+DisplayName    = %Win12QCNPU.SVCDESC%
+ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
+StartType      = 3               ; SERVICE_DEMAND_START
+ErrorControl   = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %13%\win12_qcnpusvc8994.dll
+LoadOrderGroup = Extended Base
+
+[Strings]
+IHV                    = "Qualcomm Technologies, Inc."
+StdMfg                 = "Qualcomm Technologies, Inc."
+DiskId1                = "Windows 12 Qualcomm NPU Service Installation Disk #1"
+DeviceDesc             = "Windows 12 Qualcomm NPU Service"
+Win12QCNPU.SVCDESC     = "Windows 12 Qualcomm NPU Service"
+

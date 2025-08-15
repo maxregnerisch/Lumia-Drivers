@@ -1,0 +1,93 @@
+;
+; Windows 12 USB Defaults
+;
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = System
+ClassGuid   = {4D36E97D-E325-11CE-BFC1-08002BE10318}
+Provider    = %IHV%
+DriverVer   = 08/15/2025,1.0.0.0
+CatalogFile = win12usbdefaults.cat
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+System32_Dir = 11
+USBFn_Dir = 11, "\drivers\USBFn"
+
+[SourceDisksNames]
+0 = %DiskId1%
+
+[SourceDisksFiles]
+win12usbdefaults.dll = 0,,
+win12usbservice.dll = 0,,
+win12usbconfig.xml = 0,,
+
+;*****************************************
+; Windows 12 USB Defaults Install Section
+;*****************************************
+
+[Manufacturer]
+%StdMfg% = Standard,NTARM64
+
+[Standard.NTARM64]
+%DeviceDesc% = Win12USBDefaults_Install, ACPI\MSHW1013
+
+[Win12USBDefaults_Install.NT]
+CopyFiles = System32_Files
+CopyFiles = USBFn_Files
+AddReg = Win12USBDefaults_AddReg
+
+[System32_Files]
+win12usbdefaults.dll
+win12usbservice.dll
+
+[USBFn_Files]
+win12usbconfig.xml
+
+[Win12USBDefaults_AddReg]
+; Windows 12 USB Defaults Settings
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\USBFn", "Enabled", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\USBFn", "ConfigPath", 0x0000000, "%11%\drivers\USBFn\win12usbconfig.xml"
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\USBFn", "ServicePath", 0x0000000, "%11%\win12usbservice.dll"
+
+; Windows 12 USB Defaults Modes
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\USBFn\Modes", "MTP", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\USBFn\Modes", "PTP", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\USBFn\Modes", "RNDIS", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\USBFn\Modes", "MIDI", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\USBFn\Modes", "DIAG", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\USBFn\Modes", "CHARGING", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\USBFn\Modes", "MASSSTORAGE", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\USBFn\Modes", "ETHERNET", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\USBFn\Modes", "NCM", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\USBFn\Modes", "DEFAULT", 0x0000000, "MTP"
+
+; Windows 12 USB Defaults Features
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\USBFn\Features", "FastCharge", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\USBFn\Features", "TypeC", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\USBFn\Features", "USB3", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\USBFn\Features", "OTG", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\USBFn\Features", "PD", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\USBFn\Features", "QC3", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\USBFn\Features", "QC4", 0x00010001, 1
+
+[Win12USBDefaults_Install.NT.Services]
+AddService = Win12USBDefaults, 0x00000002, Win12USBDefaults_Service_Inst
+
+[Win12USBDefaults_Service_Inst]
+DisplayName    = %Win12USBDefaults.SVCDESC%
+ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
+StartType      = 3               ; SERVICE_DEMAND_START
+ErrorControl   = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %13%\win12usbdefaults.dll
+LoadOrderGroup = Extended Base
+
+[Strings]
+IHV                    = "Windows 12 ARM64 Project"
+StdMfg                 = "Windows 12 ARM64 Project"
+DiskId1                = "Windows 12 USB Defaults Installation Disk #1"
+DeviceDesc             = "Windows 12 USB Defaults"
+Win12USBDefaults.SVCDESC = "Windows 12 USB Defaults Service"
+

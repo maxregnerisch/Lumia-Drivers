@@ -1,0 +1,49 @@
+;
+; Windows 12 Release Version Information
+;
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = System
+ClassGuid   = {4D36E97D-E325-11CE-BFC1-08002BE10318}
+Provider    = %IHV%
+DriverVer   = 08/15/2025,1.0.0.0
+CatalogFile = win12releaseversion.cat
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[SourceDisksNames]
+0 = %DiskId1%
+
+[SourceDisksFiles]
+
+;*****************************************
+; Version Information Install Section
+;*****************************************
+
+[Manufacturer]
+%StdMfg% = Standard,NTARM64
+
+[Standard.NTARM64]
+%DeviceDesc% = ReleaseVersion_Install, ACPI\MSHW1004
+
+[ReleaseVersion_Install.NT]
+AddReg = ReleaseVersion_AddReg
+
+[ReleaseVersion_AddReg]
+HKLM, "SYSTEM\Platform\DeviceTargetingInfo", "PhoneReleaseVersion", 0x0000000, "Windows 12 ARM64 24H2"
+HKLM, "SYSTEM\Platform\DeviceTargetingInfo", "PhoneBuildNumber", 0x0000000, "26052.1000"
+HKLM, "SYSTEM\Platform\DeviceTargetingInfo", "PhoneFirmwareRevision", 0x0000000, "1.0.0.0"
+HKLM, "SYSTEM\Platform\DeviceTargetingInfo", "PhoneManufacturer", 0x0000000, "Microsoft"
+HKLM, "SYSTEM\Platform\DeviceTargetingInfo", "PhoneManufacturerModelName", 0x0000000, "Lumia 950 XL"
+HKLM, "SYSTEM\Platform\DeviceTargetingInfo", "PhoneModelName", 0x0000000, "Lumia 950 XL"
+HKLM, "SYSTEM\Platform\DeviceTargetingInfo", "PhoneSOCVersion", 0x0000000, "8994"
+
+[Strings]
+IHV                    = "Windows 12 ARM64 Project"
+StdMfg                 = "Windows 12 ARM64 Project"
+DiskId1                = "Windows 12 Release Version Installation Disk #1"
+DeviceDesc             = "Windows 12 Release Version"
+

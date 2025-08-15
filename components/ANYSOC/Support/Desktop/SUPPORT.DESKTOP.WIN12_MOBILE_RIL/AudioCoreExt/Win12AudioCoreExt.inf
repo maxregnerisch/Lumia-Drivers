@@ -1,0 +1,139 @@
+;
+; Windows 12 Audio Core Ext
+;
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = System
+ClassGuid   = {4D36E97D-E325-11CE-BFC1-08002BE10318}
+Provider    = %IHV%
+DriverVer   = 08/15/2025,1.0.0.0
+CatalogFile = Win12AudioCoreExt.cat
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+System32_Dir = 11
+AudioCoreExt_Dir = 11, "\drivers\AudioCoreExt"
+Sounds_Dir = 24, "\Windows\Media"
+
+[SourceDisksNames]
+0 = %DiskId1%
+
+[SourceDisksFiles]
+win12audiocoreext.dll = 0,,
+win12audioservice.dll = 0,,
+win12audioconfig.xml = 0,,
+win12ringtone1.wav = 0,,
+win12ringtone2.wav = 0,,
+win12ringtone3.wav = 0,,
+win12ringtone4.wav = 0,,
+win12ringtone5.wav = 0,,
+win12messagetone1.wav = 0,,
+win12messagetone2.wav = 0,,
+win12messagetone3.wav = 0,,
+win12messagetone4.wav = 0,,
+win12messagetone5.wav = 0,,
+win12alarmtone1.wav = 0,,
+win12alarmtone2.wav = 0,,
+win12alarmtone3.wav = 0,,
+win12alarmtone4.wav = 0,,
+win12alarmtone5.wav = 0,,
+
+;*****************************************
+; Windows 12 Audio Core Ext Install Section
+;*****************************************
+
+[Manufacturer]
+%StdMfg% = Standard,NTARM64
+
+[Standard.NTARM64]
+%DeviceDesc% = Win12AudioCoreExt_Install, ACPI\MSHW1014
+
+[Win12AudioCoreExt_Install.NT]
+CopyFiles = System32_Files
+CopyFiles = AudioCoreExt_Files
+CopyFiles = Sounds_Files
+AddReg = Win12AudioCoreExt_AddReg
+
+[System32_Files]
+win12audiocoreext.dll
+win12audioservice.dll
+
+[AudioCoreExt_Files]
+win12audioconfig.xml
+
+[Sounds_Files]
+win12ringtone1.wav
+win12ringtone2.wav
+win12ringtone3.wav
+win12ringtone4.wav
+win12ringtone5.wav
+win12messagetone1.wav
+win12messagetone2.wav
+win12messagetone3.wav
+win12messagetone4.wav
+win12messagetone5.wav
+win12alarmtone1.wav
+win12alarmtone2.wav
+win12alarmtone3.wav
+win12alarmtone4.wav
+win12alarmtone5.wav
+
+[Win12AudioCoreExt_AddReg]
+; Windows 12 Audio Core Ext Settings
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\AudioCoreExt", "Enabled", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\AudioCoreExt", "ConfigPath", 0x0000000, "%11%\drivers\AudioCoreExt\win12audioconfig.xml"
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\AudioCoreExt", "ServicePath", 0x0000000, "%11%\win12audioservice.dll"
+
+; Windows 12 Audio Core Ext Ringtones
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\AudioCoreExt\Ringtones", "Ringtone1", 0x0000000, "%24%\Windows\Media\win12ringtone1.wav"
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\AudioCoreExt\Ringtones", "Ringtone2", 0x0000000, "%24%\Windows\Media\win12ringtone2.wav"
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\AudioCoreExt\Ringtones", "Ringtone3", 0x0000000, "%24%\Windows\Media\win12ringtone3.wav"
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\AudioCoreExt\Ringtones", "Ringtone4", 0x0000000, "%24%\Windows\Media\win12ringtone4.wav"
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\AudioCoreExt\Ringtones", "Ringtone5", 0x0000000, "%24%\Windows\Media\win12ringtone5.wav"
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\AudioCoreExt\Ringtones", "Default", 0x0000000, "%24%\Windows\Media\win12ringtone1.wav"
+
+; Windows 12 Audio Core Ext Message Tones
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\AudioCoreExt\MessageTones", "MessageTone1", 0x0000000, "%24%\Windows\Media\win12messagetone1.wav"
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\AudioCoreExt\MessageTones", "MessageTone2", 0x0000000, "%24%\Windows\Media\win12messagetone2.wav"
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\AudioCoreExt\MessageTones", "MessageTone3", 0x0000000, "%24%\Windows\Media\win12messagetone3.wav"
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\AudioCoreExt\MessageTones", "MessageTone4", 0x0000000, "%24%\Windows\Media\win12messagetone4.wav"
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\AudioCoreExt\MessageTones", "MessageTone5", 0x0000000, "%24%\Windows\Media\win12messagetone5.wav"
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\AudioCoreExt\MessageTones", "Default", 0x0000000, "%24%\Windows\Media\win12messagetone1.wav"
+
+; Windows 12 Audio Core Ext Alarm Tones
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\AudioCoreExt\AlarmTones", "AlarmTone1", 0x0000000, "%24%\Windows\Media\win12alarmtone1.wav"
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\AudioCoreExt\AlarmTones", "AlarmTone2", 0x0000000, "%24%\Windows\Media\win12alarmtone2.wav"
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\AudioCoreExt\AlarmTones", "AlarmTone3", 0x0000000, "%24%\Windows\Media\win12alarmtone3.wav"
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\AudioCoreExt\AlarmTones", "AlarmTone4", 0x0000000, "%24%\Windows\Media\win12alarmtone4.wav"
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\AudioCoreExt\AlarmTones", "AlarmTone5", 0x0000000, "%24%\Windows\Media\win12alarmtone5.wav"
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\AudioCoreExt\AlarmTones", "Default", 0x0000000, "%24%\Windows\Media\win12alarmtone1.wav"
+
+; Windows 12 Audio Core Ext Features
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\AudioCoreExt\Features", "EnhancedAudio", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\AudioCoreExt\Features", "SpatialAudio", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\AudioCoreExt\Features", "DolbyAtmos", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\AudioCoreExt\Features", "DTSHeadphoneX", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\AudioCoreExt\Features", "HighResAudio", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\AudioCoreExt\Features", "AptXHD", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\AudioCoreExt\Features", "LDAC", 0x00010001, 1
+
+[Win12AudioCoreExt_Install.NT.Services]
+AddService = Win12AudioCoreExt, 0x00000002, Win12AudioCoreExt_Service_Inst
+
+[Win12AudioCoreExt_Service_Inst]
+DisplayName    = %Win12AudioCoreExt.SVCDESC%
+ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
+StartType      = 3               ; SERVICE_DEMAND_START
+ErrorControl   = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %13%\win12audiocoreext.dll
+LoadOrderGroup = Extended Base
+
+[Strings]
+IHV                    = "Windows 12 ARM64 Project"
+StdMfg                 = "Windows 12 ARM64 Project"
+DiskId1                = "Windows 12 Audio Core Ext Installation Disk #1"
+DeviceDesc             = "Windows 12 Audio Core Ext"
+Win12AudioCoreExt.SVCDESC = "Windows 12 Audio Core Ext Service"
+

@@ -1,0 +1,84 @@
+;
+; Windows 12 MTP Desktop
+;
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = System
+ClassGuid   = {4D36E97D-E325-11CE-BFC1-08002BE10318}
+Provider    = %IHV%
+DriverVer   = 08/15/2025,1.0.0.0
+CatalogFile = MTPDesktopWin12.cat
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+System32_Dir = 11
+MTP_Dir = 11, "\drivers\MTP"
+
+[SourceDisksNames]
+0 = %DiskId1%
+
+[SourceDisksFiles]
+win12mtpdesktop.dll = 0,,
+win12mtpservice.dll = 0,,
+win12mtpconfig.xml = 0,,
+
+;*****************************************
+; Windows 12 MTP Desktop Install Section
+;*****************************************
+
+[Manufacturer]
+%StdMfg% = Standard,NTARM64
+
+[Standard.NTARM64]
+%DeviceDesc% = Win12MTPDesktop_Install, ACPI\MSHW1011
+
+[Win12MTPDesktop_Install.NT]
+CopyFiles = System32_Files
+CopyFiles = MTP_Files
+AddReg = Win12MTPDesktop_AddReg
+
+[System32_Files]
+win12mtpdesktop.dll
+win12mtpservice.dll
+
+[MTP_Files]
+win12mtpconfig.xml
+
+[Win12MTPDesktop_AddReg]
+; Windows 12 MTP Desktop Settings
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\MTPDesktop", "Enabled", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\MTPDesktop", "ConfigPath", 0x0000000, "%11%\drivers\MTP\win12mtpconfig.xml"
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\MTPDesktop", "ServicePath", 0x0000000, "%11%\win12mtpservice.dll"
+
+; Windows 12 MTP Desktop Features
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\MTPDesktop\Features", "FastTransfer", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\MTPDesktop\Features", "Compression", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\MTPDesktop\Features", "Encryption", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\MTPDesktop\Features", "RemoteAccess", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\MTPDesktop\Features", "CloudSync", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\MTPDesktop\Features", "WirelessTransfer", 0x00010001, 1
+
+; Windows 12 MTP Desktop Device IDs
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\MTPDesktop\DeviceIDs", "LumiaID", 0x0000000, "VID_045E&PID_0A01"
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\MTPDesktop\DeviceIDs", "GenericID", 0x0000000, "VID_045E&PID_0A02"
+
+[Win12MTPDesktop_Install.NT.Services]
+AddService = Win12MTPDesktop, 0x00000002, Win12MTPDesktop_Service_Inst
+
+[Win12MTPDesktop_Service_Inst]
+DisplayName    = %Win12MTPDesktop.SVCDESC%
+ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
+StartType      = 3               ; SERVICE_DEMAND_START
+ErrorControl   = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %13%\win12mtpdesktop.dll
+LoadOrderGroup = Extended Base
+
+[Strings]
+IHV                    = "Windows 12 ARM64 Project"
+StdMfg                 = "Windows 12 ARM64 Project"
+DiskId1                = "Windows 12 MTP Desktop Installation Disk #1"
+DeviceDesc             = "Windows 12 MTP Desktop"
+Win12MTPDesktop.SVCDESC = "Windows 12 MTP Desktop Service"
+

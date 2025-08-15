@@ -1,0 +1,126 @@
+;
+; Windows 12 OS Customizations
+;
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = System
+ClassGuid   = {4D36E97D-E325-11CE-BFC1-08002BE10318}
+Provider    = %IHV%
+DriverVer   = 08/15/2025,1.0.0.0
+CatalogFile = win12oscustomizations.cat
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+System32_Dir = 11
+Resources_Dir = 24, "\Windows\System32\Resources"
+Themes_Dir = 24, "\Windows\Resources\Themes"
+Wallpapers_Dir = 24, "\Windows\Web\Wallpaper\Windows12"
+Sounds_Dir = 24, "\Windows\Media"
+
+[SourceDisksNames]
+0 = %DiskId1%
+
+[SourceDisksFiles]
+win12theme.dll = 0,,
+win12resources.dll = 0,,
+win12themepack.themepack = 0,,
+win12wallpaper1.jpg = 0,,
+win12wallpaper2.jpg = 0,,
+win12wallpaper3.jpg = 0,,
+win12wallpaper4.jpg = 0,,
+win12wallpaper5.jpg = 0,,
+win12startup.wav = 0,,
+win12shutdown.wav = 0,,
+win12notify.wav = 0,,
+win12error.wav = 0,,
+win12critical.wav = 0,,
+
+;*****************************************
+; Windows 12 OS Customizations Install Section
+;*****************************************
+
+[Manufacturer]
+%StdMfg% = Standard,NTARM64
+
+[Standard.NTARM64]
+%DeviceDesc% = Win12OSCustomizations_Install, ACPI\MSHW1010
+
+[Win12OSCustomizations_Install.NT]
+CopyFiles = System32_Files
+CopyFiles = Resources_Files
+CopyFiles = Themes_Files
+CopyFiles = Wallpapers_Files
+CopyFiles = Sounds_Files
+AddReg = Win12OSCustomizations_AddReg
+
+[System32_Files]
+win12theme.dll
+
+[Resources_Files]
+win12resources.dll
+
+[Themes_Files]
+win12themepack.themepack
+
+[Wallpapers_Files]
+win12wallpaper1.jpg
+win12wallpaper2.jpg
+win12wallpaper3.jpg
+win12wallpaper4.jpg
+win12wallpaper5.jpg
+
+[Sounds_Files]
+win12startup.wav
+win12shutdown.wav
+win12notify.wav
+win12error.wav
+win12critical.wav
+
+[Win12OSCustomizations_AddReg]
+; Windows 12 Theme Settings
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\Themes", "CurrentTheme", 0x0000000, "%24%\Windows\Resources\Themes\win12themepack.themepack"
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\Themes", "DefaultTheme", 0x0000000, "%24%\Windows\Resources\Themes\win12themepack.themepack"
+
+; Windows 12 Wallpaper Settings
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\Themes\Personalize", "SystemUsesLightTheme", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\Themes\Personalize", "AppsUseLightTheme", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\Themes\Personalize", "EnableTransparency", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\Themes\Personalize", "ColorPrevalence", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\Themes\Personalize", "AccentColor", 0x00010001, 0xFF0078D7
+
+; Windows 12 Sound Settings
+HKLM, "AppEvents\Schemes\Apps\.Default\.Default\.Current", "", 0x0000000, "%24%\Windows\Media\win12notify.wav"
+HKLM, "AppEvents\Schemes\Apps\.Default\SystemAsterisk\.Current", "", 0x0000000, "%24%\Windows\Media\win12error.wav"
+HKLM, "AppEvents\Schemes\Apps\.Default\SystemExclamation\.Current", "", 0x0000000, "%24%\Windows\Media\win12critical.wav"
+HKLM, "AppEvents\Schemes\Apps\.Default\SystemStart\.Current", "", 0x0000000, "%24%\Windows\Media\win12startup.wav"
+HKLM, "AppEvents\Schemes\Apps\.Default\SystemExit\.Current", "", 0x0000000, "%24%\Windows\Media\win12shutdown.wav"
+
+; Windows 12 UI Customizations
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced", "TaskbarAl", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced", "TaskbarMn", 0x00010001, 0
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced", "TaskbarSi", 0x00010001, 0
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced", "TaskbarSmallIcons", 0x00010001, 0
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced", "ShowCortanaButton", 0x00010001, 0
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced", "ShowTaskViewButton", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced", "ShowCopilotButton", 0x00010001, 1
+
+[Win12OSCustomizations_Install.NT.Services]
+AddService = Win12Theme, 0x00000002, Win12Theme_Service_Inst
+
+[Win12Theme_Service_Inst]
+DisplayName    = %Win12Theme.SVCDESC%
+ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
+StartType      = 3               ; SERVICE_DEMAND_START
+ErrorControl   = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %13%\win12theme.dll
+LoadOrderGroup = Extended Base
+
+[Strings]
+IHV                    = "Windows 12 ARM64 Project"
+StdMfg                 = "Windows 12 ARM64 Project"
+DiskId1                = "Windows 12 OS Customizations Installation Disk #1"
+DeviceDesc             = "Windows 12 OS Customizations"
+Win12Theme.SVCDESC     = "Windows 12 Theme Service"
+
