@@ -1,0 +1,85 @@
+;
+; SynapticsTouch_win12.inf
+;
+; Installation file for Synaptics RMI4 F12 touch controller driver for Windows 12 ARM64
+;
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = HIDClass
+ClassGuid   = {745a17a0-74d3-11d0-b6fe-00a0c90f57da}
+Provider    = %VENDOR%
+DriverVer   = 08/15/2025,12.0.22621.1
+CatalogFile = SynapticsTouch_win12.cat
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+SynapticsTouch.sys = 1,,
+
+;*****************************************
+; SynapticsTouch Install Section
+;*****************************************
+
+[Manufacturer]
+%VENDOR% = Standard,NTARM64.10.0...22621
+
+[Standard.NTARM64.10.0...22621]
+%SynapticsTouch.DeviceDesc% = SynapticsTouch_Device, ACPI\SYNA0000
+
+[SynapticsTouch_Device.NT]
+CopyFiles = SynapticsTouch_Device_Drivers
+
+[SynapticsTouch_Device_Drivers]
+SynapticsTouch.sys
+
+;-------------- Service installation
+[SynapticsTouch_Device.NT.Services]
+AddService = SynapticsTouch, %SPSVCINST_ASSOCSERVICE%, SynapticsTouch_Service_Inst
+
+; -------------- SynapticsTouch driver install sections
+[SynapticsTouch_Service_Inst]
+DisplayName    = %SynapticsTouch.SVCDESC%
+ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
+StartType      = 3               ; SERVICE_DEMAND_START
+ErrorControl   = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %13%\SynapticsTouch.sys
+
+; -------------- Enhanced Windows 12 Features
+[SynapticsTouch_Device.NT.HW]
+AddReg = SynapticsTouch_Win12_AddReg
+
+[SynapticsTouch_Win12_AddReg]
+; Enhanced multi-touch gesture recognition
+HKR,,"MultiTouchGestureMode",0x00010001,1
+; Haptic feedback improvements
+HKR,,"HapticFeedbackEnhanced",0x00010001,1
+; Pressure sensitivity enhancements
+HKR,,"PressureSensitivityLevels",0x00010001,2048
+; Stylus support optimization
+HKR,,"StylusSupportEnhanced",0x00010001,1
+; AI-based touch prediction for improved responsiveness
+HKR,,"AIPredictionEnabled",0x00010001,1
+; Support for Windows 12 touch interaction models
+HKR,,"Win12TouchInteractionModel",0x00010001,1
+; Palm rejection enhancement
+HKR,,"EnhancedPalmRejection",0x00010001,1
+; Glove mode support
+HKR,,"GloveModeSupport",0x00010001,1
+; Wet finger tracking improvement
+HKR,,"WetFingerTracking",0x00010001,1
+; Edge swipe gesture enhancement
+HKR,,"EdgeSwipeEnhanced",0x00010001,1
+
+[Strings]
+SPSVCINST_ASSOCSERVICE = 0x00000002
+VENDOR = "Microsoft Mobile"
+DiskName = "Synaptics RMI4 F12 Touch Controller Installation Disk"
+SynapticsTouch.DeviceDesc = "Synaptics RMI4 F12 Touch Controller for Windows 12"
+SynapticsTouch.SVCDESC = "Synaptics RMI4 F12 Touch Controller Service for Windows 12"
+

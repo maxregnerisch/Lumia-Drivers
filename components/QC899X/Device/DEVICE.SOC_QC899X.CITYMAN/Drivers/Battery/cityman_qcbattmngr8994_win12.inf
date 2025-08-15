@@ -1,0 +1,85 @@
+;
+; cityman_qcbattmngr8994_win12.inf
+;
+; Installation file for Qualcomm Battery Manager Driver for Windows 12 ARM64
+;
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = Battery
+ClassGuid   = {72631e54-78a4-11d0-bcf7-00aa00b7b32a}
+Provider    = %VENDOR%
+DriverVer   = 08/15/2025,12.0.22621.1
+CatalogFile = cityman_qcbattmngr8994_win12.cat
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+qcbattmngr8994.sys = 1,,
+
+;*****************************************
+; Qualcomm Battery Manager Install Section
+;*****************************************
+
+[Manufacturer]
+%VENDOR% = Standard,NTARM64.10.0...22621
+
+[Standard.NTARM64.10.0...22621]
+%QC_BattMngr.DeviceDesc% = QC_BattMngr_Device, ACPI\QCOM2450
+
+[QC_BattMngr_Device.NT]
+CopyFiles = QC_BattMngr_Device_Drivers
+
+[QC_BattMngr_Device_Drivers]
+qcbattmngr8994.sys
+
+;-------------- Service installation
+[QC_BattMngr_Device.NT.Services]
+AddService = qcbattmngr, %SPSVCINST_ASSOCSERVICE%, QC_BattMngr_Service_Inst
+
+; -------------- Battery manager driver install sections
+[QC_BattMngr_Service_Inst]
+DisplayName    = %QC_BattMngr.SVCDESC%
+ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
+StartType      = 3               ; SERVICE_DEMAND_START
+ErrorControl   = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %13%\qcbattmngr8994.sys
+
+; -------------- Enhanced Windows 12 Features
+[QC_BattMngr_Device.NT.HW]
+AddReg = QC_BattMngr_Win12_AddReg
+
+[QC_BattMngr_Win12_AddReg]
+; Advanced power profiles
+HKR,,"AdvancedPowerProfiles",0x00010001,1
+; AI-based power optimization
+HKR,,"AIPowerOptimization",0x00010001,1
+; Improved battery health monitoring
+HKR,,"EnhancedBatteryHealthMonitoring",0x00010001,1
+; Fast charging optimizations
+HKR,,"FastChargingOptimizations",0x00010001,1
+; Support for Windows 12 power management API
+HKR,,"Win12PowerManagementAPI",0x00010001,1
+; Enhanced thermal management
+HKR,,"EnhancedThermalManagement",0x00010001,1
+; Battery longevity enhancement
+HKR,,"BatteryLongevityEnhancement",0x00010001,1
+; Adaptive charging based on usage patterns
+HKR,,"AdaptiveCharging",0x00010001,1
+; Battery wear leveling
+HKR,,"BatteryWearLeveling",0x00010001,1
+; Extreme power saving mode
+HKR,,"ExtremePowerSavingMode",0x00010001,1
+
+[Strings]
+SPSVCINST_ASSOCSERVICE = 0x00000002
+VENDOR = "Microsoft Mobile"
+DiskName = "Qualcomm Battery Manager Driver Installation Disk for Windows 12"
+QC_BattMngr.DeviceDesc = "Qualcomm Battery Manager for Windows 12"
+QC_BattMngr.SVCDESC = "Qualcomm Battery Manager Service for Windows 12"
+

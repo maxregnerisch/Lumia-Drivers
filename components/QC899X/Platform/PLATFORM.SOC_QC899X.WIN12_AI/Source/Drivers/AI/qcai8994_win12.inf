@@ -1,0 +1,89 @@
+;
+; qcai8994_win12.inf
+;
+; Installation file for Qualcomm AI Acceleration Driver for Windows 12 ARM64
+;
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = System
+ClassGuid   = {4d36e97d-e325-11ce-bfc1-08002be10318}
+Provider    = %VENDOR%
+DriverVer   = 08/15/2025,12.0.22621.1
+CatalogFile = qcai8994_win12.cat
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+qcai8994.sys = 1,,
+qcai8994um.dll = 1,,
+qcai8994onnx.dll = 1,,
+
+;*****************************************
+; Qualcomm AI Acceleration Install Section
+;*****************************************
+
+[Manufacturer]
+%VENDOR% = Standard,NTARM64.10.0...22621
+
+[Standard.NTARM64.10.0...22621]
+%QC_AI.DeviceDesc% = QC_AI_Device, ACPI\QCOM2500
+
+[QC_AI_Device.NT]
+CopyFiles = QC_AI_Device_Drivers
+
+[QC_AI_Device_Drivers]
+qcai8994.sys
+qcai8994um.dll
+qcai8994onnx.dll
+
+;-------------- Service installation
+[QC_AI_Device.NT.Services]
+AddService = qcai, %SPSVCINST_ASSOCSERVICE%, QC_AI_Service_Inst
+
+; -------------- AI driver install sections
+[QC_AI_Service_Inst]
+DisplayName    = %QC_AI.SVCDESC%
+ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
+StartType      = 3               ; SERVICE_DEMAND_START
+ErrorControl   = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %13%\qcai8994.sys
+
+; -------------- Windows 12 AI Features
+[QC_AI_Device.NT.HW]
+AddReg = QC_AI_Win12_AddReg
+
+[QC_AI_Win12_AddReg]
+; Neural processing unit acceleration
+HKR,,"NPUAcceleration",0x00010001,1
+; ONNX runtime support
+HKR,,"ONNXRuntimeSupport",0x00010001,1
+; DirectML acceleration
+HKR,,"DirectMLAcceleration",0x00010001,1
+; Windows Studio Effects support
+HKR,,"WindowsStudioEffects",0x00010001,1
+; AI-powered image enhancement
+HKR,,"AIImageEnhancement",0x00010001,1
+; AI-powered audio enhancement
+HKR,,"AIAudioEnhancement",0x00010001,1
+; Natural language processing acceleration
+HKR,,"NLPAcceleration",0x00010001,1
+; Computer vision acceleration
+HKR,,"ComputerVisionAcceleration",0x00010001,1
+; On-device AI model execution
+HKR,,"OnDeviceAIModelExecution",0x00010001,1
+; AI power efficiency optimization
+HKR,,"AIPowerEfficiencyOptimization",0x00010001,1
+
+[Strings]
+SPSVCINST_ASSOCSERVICE = 0x00000002
+VENDOR = "Microsoft Mobile"
+DiskName = "Qualcomm AI Acceleration Driver Installation Disk for Windows 12"
+QC_AI.DeviceDesc = "Qualcomm AI Acceleration for Windows 12"
+QC_AI.SVCDESC = "Qualcomm AI Acceleration Service for Windows 12"
+

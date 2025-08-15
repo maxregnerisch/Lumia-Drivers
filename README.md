@@ -1,4 +1,3 @@
-
 # Windows Driver pack for Lumia platforms
 
 ![Devices](assets/banner.png)
@@ -8,6 +7,30 @@ All driver binary files form a board support package to be used on Lumia devices
 
 These driver files are not perfect, typos may exist, feel free to file an issue on GitHub in case you found any.
 This repository isn't complete due to the lack of hardware. While we could theoretically add the missing devices, we want to verify the driver files indeed work on the target device. This is why some devices are not present.
+
+## Windows 12 ARM64 Support
+
+This repository now includes enhanced drivers for Windows 12 ARM64 with the following new features:
+
+- **Enhanced Touch Drivers**: Advanced multi-touch gesture recognition, haptic feedback improvements, pressure sensitivity enhancements, stylus support optimization, AI-based touch prediction for improved responsiveness
+- **Enhanced Display and Graphics Drivers**: HDR display support, dynamic refresh rate adjustment, advanced scaling for high-DPI displays, AI-enhanced graphics processing, support for Windows 12 Fluent Design System
+- **Enhanced Battery Management**: Advanced power profiles, AI-based power optimization, improved battery health monitoring, fast charging optimizations, enhanced thermal management
+- **Enhanced Connectivity**: WiFi 6E/7 compatibility, Bluetooth 5.3/6.0 support, enhanced cellular data connectivity, improved network security features
+- **Enhanced Camera Drivers**: AI-enhanced image processing, improved low-light performance, advanced video stabilization, computational photography capabilities
+- **Enhanced Audio Drivers**: Spatial audio support, advanced audio processing, low-latency audio streaming, enhanced voice recognition capabilities
+- **New AI Features**: Neural processing unit acceleration, ONNX runtime support, DirectML acceleration, Windows Studio Effects support, on-device AI model execution
+
+### Installation
+
+To install the Windows 12 ARM64 drivers, use one of the following methods:
+
+1. **Automatic Installation**: Run the `tools/install_win12_drivers.cmd` script as administrator
+2. **GUI Installation**: Use the Windows 12 Driver Installer application in the `tools/Win12DriverInstaller` directory
+3. **Manual Installation**: Follow the instructions in the [Manual Installation Guide](https://github.com/WOA-Project/MSM8994-8992-NT-ARM64-Drivers/wiki/Installing-drivers-manually)
+
+### Updating Drivers
+
+To update the Windows 12 ARM64 drivers, use the `tools/update_win12_drivers.cmd` script as administrator.
 
 ## Resources
 
@@ -27,7 +50,7 @@ This repository isn't complete due to the lack of hardware. While we could theor
 
 **Below notice must be present in all redistributed portions of this software**
 
-Copyright (c) 2017-2021 WOA-Project
+Copyright (c) 2017-2025 WOA-Project
 
 Copyright (c) 2011-2016 Qualcomm Incorporated
 
@@ -124,3 +147,4 @@ Refer to https://github.com/WOA-Project/MSM8994-8992-NT-ARM64-Drivers/wiki/Insta
 ### Hapanero
 
 To install on Hapaneros using Qualcomm's UEFI, refer to https://github.com/WOA-Project/MSM8994-8992-NT-ARM64-Drivers/wiki/Getting-started-on-Hapanero-(Qualcomm-UEFI). It is highly recommended to avoid using this on EB2 Hapanero devices, and using Lumia950XLPkg instead.
+

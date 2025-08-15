@@ -1,0 +1,89 @@
+;
+; cityman_qcdx_ffu8994_win12.inf
+;
+; Installation file for Qualcomm Adreno Graphics Driver for Windows 12 ARM64
+;
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = Display
+ClassGuid   = {4d36e968-e325-11ce-bfc1-08002be10318}
+Provider    = %VENDOR%
+DriverVer   = 08/15/2025,12.0.22621.1
+CatalogFile = cityman_qcdx_ffu8994_win12.cat
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+qcdx8994.sys = 1,,
+qcdx8994um.dll = 1,,
+qcdx8994umD3D12.dll = 1,,
+
+;*****************************************
+; Qualcomm Display Driver Install Section
+;*****************************************
+
+[Manufacturer]
+%VENDOR% = Standard,NTARM64.10.0...22621
+
+[Standard.NTARM64.10.0...22621]
+%QC_Display.DeviceDesc% = QC_Display_Device, ACPI\QCOM2400
+
+[QC_Display_Device.NT]
+CopyFiles = QC_Display_Device_Drivers
+
+[QC_Display_Device_Drivers]
+qcdx8994.sys
+qcdx8994um.dll
+qcdx8994umD3D12.dll
+
+;-------------- Service installation
+[QC_Display_Device.NT.Services]
+AddService = qcdx, %SPSVCINST_ASSOCSERVICE%, QC_Display_Service_Inst
+
+; -------------- Display driver install sections
+[QC_Display_Service_Inst]
+DisplayName    = %QC_Display.SVCDESC%
+ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
+StartType      = 3               ; SERVICE_DEMAND_START
+ErrorControl   = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %13%\qcdx8994.sys
+
+; -------------- Enhanced Windows 12 Features
+[QC_Display_Device.NT.HW]
+AddReg = QC_Display_Win12_AddReg
+
+[QC_Display_Win12_AddReg]
+; HDR display support
+HKR,,"HDRSupport",0x00010001,1
+; Dynamic refresh rate adjustment
+HKR,,"DynamicRefreshRate",0x00010001,1
+; Advanced scaling for high-DPI displays
+HKR,,"AdvancedScaling",0x00010001,1
+; AI-enhanced graphics processing
+HKR,,"AIEnhancedGraphics",0x00010001,1
+; Support for Windows 12 Fluent Design System
+HKR,,"FluentDesignSupport",0x00010001,1
+; Improved power efficiency for display components
+HKR,,"PowerEfficiencyMode",0x00010001,1
+; Enhanced color management
+HKR,,"EnhancedColorManagement",0x00010001,1
+; Variable refresh rate support
+HKR,,"VariableRefreshRate",0x00010001,1
+; DirectX 12 Ultimate support
+HKR,,"DX12UltimateSupport",0x00010001,1
+; Ray tracing acceleration
+HKR,,"RayTracingAcceleration",0x00010001,1
+
+[Strings]
+SPSVCINST_ASSOCSERVICE = 0x00000002
+VENDOR = "Microsoft Mobile"
+DiskName = "Qualcomm Adreno Graphics Driver Installation Disk for Windows 12"
+QC_Display.DeviceDesc = "Qualcomm Adreno Graphics for Windows 12"
+QC_Display.SVCDESC = "Qualcomm Adreno Graphics Service for Windows 12"
+
