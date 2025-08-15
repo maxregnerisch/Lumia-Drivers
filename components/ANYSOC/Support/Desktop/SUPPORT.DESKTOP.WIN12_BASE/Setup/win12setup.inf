@@ -1,0 +1,95 @@
+;
+; Windows 12 ARM64 Setup
+;
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = System
+ClassGuid   = {4D36E97D-E325-11CE-BFC1-08002BE10318}
+Provider    = %IHV%
+DriverVer   = 08/15/2025,1.0.0.0
+CatalogFile = win12setup.cat
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+System32_Dir = 11
+DriverStore_Dir = 13, "DriverStore\FileRepository\win12setup.inf_arm64_hash"
+Resources_Dir = 13, "DriverStore\FileRepository\win12setup.inf_arm64_hash\Resources"
+
+[SourceDisksNames]
+0 = %DiskId1%
+
+[SourceDisksFiles]
+win12setup.dll = 0,,
+win12launcher.exe = 0,,
+win12ai.dll = 0,,
+win12copilot.exe = 0,,
+win12resources.dll = 0,,
+
+;*****************************************
+; Windows 12 Setup Install Section
+;*****************************************
+
+[Manufacturer]
+%StdMfg% = Standard,NTARM64
+
+[Standard.NTARM64]
+%DeviceDesc% = Win12Setup_Install, ACPI\MSHW1005
+
+[Win12Setup_Install.NT]
+CopyFiles = System32_Files
+CopyFiles = DriverStore_Files
+CopyFiles = Resources_Files
+AddReg = Win12Setup_AddReg
+
+[System32_Files]
+win12setup.dll
+win12launcher.exe
+win12ai.dll
+win12copilot.exe
+
+[DriverStore_Files]
+win12setup.dll
+win12resources.dll
+
+[Resources_Files]
+win12resources.dll
+
+[Win12Setup_AddReg]
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\OEMInformation", "Model", 0x0000000, "Lumia 950 XL"
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\OEMInformation", "Manufacturer", 0x0000000, "Microsoft"
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\OEMInformation", "SupportURL", 0x0000000, "https://github.com/maxregnerisch/Lumia-Drivers"
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\OEMInformation", "SupportPhone", 0x0000000, ""
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\OEMInformation", "SupportHours", 0x0000000, ""
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\OEMInformation", "Logo", 0x0000000, "%13%\DriverStore\FileRepository\win12setup.inf_arm64_hash\Resources\logo.bmp"
+
+; Windows 12 AI Features
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\AI", "Enabled", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\AI", "NPUAcceleration", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\AI", "CopilotEnabled", 0x00010001, 1
+
+; Windows 12 Enhanced Features
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\Win12Features", "EnhancedTouch", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\Win12Features", "EnhancedCamera", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\Win12Features", "EnhancedBattery", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\Win12Features", "EnhancedDisplay", 0x00010001, 1
+
+[Win12Setup_Install.NT.Services]
+AddService = Win12Setup, 0x00000002, Win12Setup_Service_Inst
+
+[Win12Setup_Service_Inst]
+DisplayName    = %Win12Setup.SVCDESC%
+ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
+StartType      = 3               ; SERVICE_DEMAND_START
+ErrorControl   = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %13%\win12setup.dll
+LoadOrderGroup = Extended Base
+
+[Strings]
+IHV                    = "Windows 12 ARM64 Project"
+StdMfg                 = "Windows 12 ARM64 Project"
+DiskId1                = "Windows 12 Setup Installation Disk #1"
+DeviceDesc             = "Windows 12 Setup"
+Win12Setup.SVCDESC     = "Windows 12 Setup Service"
+

@@ -1,0 +1,108 @@
+;
+; Windows 12 Applications
+;
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = System
+ClassGuid   = {4D36E97D-E325-11CE-BFC1-08002BE10318}
+Provider    = %IHV%
+DriverVer   = 08/15/2025,1.0.0.0
+CatalogFile = win12apps.cat
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+System32_Dir = 11
+Apps_Dir = 24, "\Program Files\Windows 12 Apps"
+
+[SourceDisksNames]
+0 = %DiskId1%
+
+[SourceDisksFiles]
+win12launcher.exe = 0,,
+win12settings.exe = 0,,
+win12camera.exe = 0,,
+win12gallery.exe = 0,,
+win12phone.exe = 0,,
+win12messages.exe = 0,,
+win12browser.exe = 0,,
+win12maps.exe = 0,,
+win12weather.exe = 0,,
+win12calendar.exe = 0,,
+win12mail.exe = 0,,
+win12notes.exe = 0,,
+win12calculator.exe = 0,,
+win12recorder.exe = 0,,
+win12clock.exe = 0,,
+win12store.exe = 0,,
+
+;*****************************************
+; Windows 12 Applications Install Section
+;*****************************************
+
+[Manufacturer]
+%StdMfg% = Standard,NTARM64
+
+[Standard.NTARM64]
+%DeviceDesc% = Win12Apps_Install, ACPI\MSHW1008
+
+[Win12Apps_Install.NT]
+CopyFiles = System32_Files
+CopyFiles = Apps_Files
+AddReg = Win12Apps_AddReg
+
+[System32_Files]
+win12launcher.exe
+win12settings.exe
+
+[Apps_Files]
+win12camera.exe
+win12gallery.exe
+win12phone.exe
+win12messages.exe
+win12browser.exe
+win12maps.exe
+win12weather.exe
+win12calendar.exe
+win12mail.exe
+win12notes.exe
+win12calculator.exe
+win12recorder.exe
+win12clock.exe
+win12store.exe
+
+[Win12Apps_AddReg]
+; Windows 12 Apps Settings
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\Win12Apps", "InstallPath", 0x0000000, "%24%\Program Files\Windows 12 Apps"
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\Win12Apps", "Version", 0x0000000, "1.0.0.0"
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\Win12Apps", "UpdateURL", 0x0000000, "https://github.com/maxregnerisch/Lumia-Drivers"
+
+; Windows 12 App Shortcuts
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Desktop\NameSpace\Win12Apps", "", 0x0000000, "Windows 12 Apps"
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\StartMenu\StartMenuItems\Win12Apps", "", 0x0000000, "Windows 12 Apps"
+
+; Windows 12 App Associations
+HKLM, "SOFTWARE\Classes\.win12app", "", 0x0000000, "Windows12App"
+HKLM, "SOFTWARE\Classes\Windows12App", "", 0x0000000, "Windows 12 Application"
+HKLM, "SOFTWARE\Classes\Windows12App\DefaultIcon", "", 0x0000000, "%24%\Program Files\Windows 12 Apps\win12launcher.exe,0"
+HKLM, "SOFTWARE\Classes\Windows12App\shell\open\command", "", 0x0000000, "%24%\Program Files\Windows 12 Apps\win12launcher.exe %1"
+
+[Win12Apps_Install.NT.Services]
+AddService = Win12Apps, 0x00000002, Win12Apps_Service_Inst
+
+[Win12Apps_Service_Inst]
+DisplayName    = %Win12Apps.SVCDESC%
+ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
+StartType      = 3               ; SERVICE_DEMAND_START
+ErrorControl   = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %13%\win12launcher.exe
+LoadOrderGroup = Extended Base
+
+[Strings]
+IHV                    = "Windows 12 ARM64 Project"
+StdMfg                 = "Windows 12 ARM64 Project"
+DiskId1                = "Windows 12 Applications Installation Disk #1"
+DeviceDesc             = "Windows 12 Applications"
+Win12Apps.SVCDESC      = "Windows 12 Applications Service"
+

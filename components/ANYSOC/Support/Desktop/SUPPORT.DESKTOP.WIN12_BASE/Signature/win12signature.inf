@@ -1,0 +1,52 @@
+;
+; Windows 12 ARM64 Signature
+;
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = System
+ClassGuid   = {4D36E97D-E325-11CE-BFC1-08002BE10318}
+Provider    = %IHV%
+DriverVer   = 08/15/2025,1.0.0.0
+CatalogFile = win12signature.cat
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[SourceDisksNames]
+0 = %DiskId1%
+
+[SourceDisksFiles]
+
+;*****************************************
+; Windows 12 Signature Install Section
+;*****************************************
+
+[Manufacturer]
+%StdMfg% = Standard,NTARM64
+
+[Standard.NTARM64]
+%DeviceDesc% = Win12Signature_Install, ACPI\MSHW1006
+
+[Win12Signature_Install.NT]
+AddReg = Win12Signature_AddReg
+
+[Win12Signature_AddReg]
+HKLM, "SYSTEM\CurrentControlSet\Control\SystemInformation", "SystemManufacturer", 0x0000000, "Microsoft"
+HKLM, "SYSTEM\CurrentControlSet\Control\SystemInformation", "SystemProductName", 0x0000000, "Lumia 950 XL"
+HKLM, "SYSTEM\CurrentControlSet\Control\SystemInformation", "SystemVersion", 0x0000000, "Windows 12 ARM64"
+HKLM, "SYSTEM\CurrentControlSet\Control\SystemInformation", "SystemFirmwareVersion", 0x0000000, "1.0.0.0"
+
+; Windows 12 Enhanced Security Features
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\Win12Security", "EnhancedProtection", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\Win12Security", "SecureBootEnabled", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\Win12Security", "TPMEnabled", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\Win12Security", "BitLockerReady", 0x00010001, 1
+
+[Strings]
+IHV                    = "Windows 12 ARM64 Project"
+StdMfg                 = "Windows 12 ARM64 Project"
+DiskId1                = "Windows 12 Signature Installation Disk #1"
+DeviceDesc             = "Windows 12 Signature"
+

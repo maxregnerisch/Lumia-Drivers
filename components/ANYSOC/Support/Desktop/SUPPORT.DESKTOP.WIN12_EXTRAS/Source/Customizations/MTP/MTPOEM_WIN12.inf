@@ -1,0 +1,84 @@
+;
+; Windows 12 MTP Customization
+;
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = System
+ClassGuid   = {4D36E97D-E325-11CE-BFC1-08002BE10318}
+Provider    = %IHV%
+DriverVer   = 08/15/2025,1.0.0.0
+CatalogFile = MTPOEM_WIN12.cat
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+System32_Dir = 11
+MTP_Dir = 11, "\drivers\MTP"
+
+[SourceDisksNames]
+0 = %DiskId1%
+
+[SourceDisksFiles]
+win12mtp.dll = 0,,
+win12mtpcore.dll = 0,,
+win12mtpext.dll = 0,,
+win12mtpconfig.xml = 0,,
+
+;*****************************************
+; Windows 12 MTP Customization Install Section
+;*****************************************
+
+[Manufacturer]
+%StdMfg% = Standard,NTARM64
+
+[Standard.NTARM64]
+%DeviceDesc% = Win12MTP_Install, ACPI\MSHW1009
+
+[Win12MTP_Install.NT]
+CopyFiles = System32_Files
+CopyFiles = MTP_Files
+AddReg = Win12MTP_AddReg
+
+[System32_Files]
+win12mtp.dll
+win12mtpcore.dll
+
+[MTP_Files]
+win12mtpext.dll
+win12mtpconfig.xml
+
+[Win12MTP_AddReg]
+; Windows 12 MTP Settings
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\MTP", "EnhancedMode", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\MTP", "ConfigPath", 0x0000000, "%11%\drivers\MTP\win12mtpconfig.xml"
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\MTP", "ExtensionPath", 0x0000000, "%11%\drivers\MTP\win12mtpext.dll"
+
+; Windows 12 MTP Device IDs
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\MTP\DeviceIDs", "LumiaID", 0x0000000, "VID_045E&PID_0A01"
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\MTP\DeviceIDs", "GenericID", 0x0000000, "VID_045E&PID_0A02"
+
+; Windows 12 MTP Features
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\MTP\Features", "FastTransfer", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\MTP\Features", "Compression", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\MTP\Features", "Encryption", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\MTP\Features", "RemoteAccess", 0x00010001, 1
+
+[Win12MTP_Install.NT.Services]
+AddService = Win12MTP, 0x00000002, Win12MTP_Service_Inst
+
+[Win12MTP_Service_Inst]
+DisplayName    = %Win12MTP.SVCDESC%
+ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
+StartType      = 3               ; SERVICE_DEMAND_START
+ErrorControl   = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %13%\win12mtp.dll
+LoadOrderGroup = Extended Base
+
+[Strings]
+IHV                    = "Windows 12 ARM64 Project"
+StdMfg                 = "Windows 12 ARM64 Project"
+DiskId1                = "Windows 12 MTP Customization Installation Disk #1"
+DeviceDesc             = "Windows 12 MTP Customization"
+Win12MTP.SVCDESC       = "Windows 12 MTP Service"
+

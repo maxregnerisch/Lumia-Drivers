@@ -1,0 +1,95 @@
+;
+; Windows 12 AI Features
+;
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = System
+ClassGuid   = {4D36E97D-E325-11CE-BFC1-08002BE10318}
+Provider    = %IHV%
+DriverVer   = 08/15/2025,1.0.0.0
+CatalogFile = win12ai.cat
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+System32_Dir = 11
+AI_Files_Dir = 24, "\Windows\System32\AI"
+
+[SourceDisksNames]
+0 = %DiskId1%
+
+[SourceDisksFiles]
+win12ai.dll = 0,,
+win12copilot.exe = 0,,
+win12npu.dll = 0,,
+win12aimodels.dat = 0,,
+win12airuntime.dll = 0,,
+win12onnxruntime.dll = 0,,
+
+;*****************************************
+; Windows 12 AI Features Install Section
+;*****************************************
+
+[Manufacturer]
+%StdMfg% = Standard,NTARM64
+
+[Standard.NTARM64]
+%DeviceDesc% = Win12AI_Install, ACPI\MSHW1007
+
+[Win12AI_Install.NT]
+CopyFiles = System32_Files
+CopyFiles = AI_Files
+AddReg = Win12AI_AddReg
+
+[System32_Files]
+win12ai.dll
+win12copilot.exe
+win12npu.dll
+win12airuntime.dll
+win12onnxruntime.dll
+
+[AI_Files]
+win12aimodels.dat
+
+[Win12AI_AddReg]
+; Windows 12 AI Core Settings
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\AI\Core", "Enabled", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\AI\Core", "ModelPath", 0x0000000, "%24%\Windows\System32\AI\win12aimodels.dat"
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\AI\Core", "NPUAcceleration", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\AI\Core", "CPUFallback", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\AI\Core", "MaxMemoryUsage", 0x00010001, 512
+
+; Windows 12 Copilot Settings
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\AI\Copilot", "Enabled", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\AI\Copilot", "AutoStart", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\AI\Copilot", "VoiceActivation", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\AI\Copilot", "ScreenAnalysis", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\AI\Copilot", "PrivacyMode", 0x00010001, 1
+
+; Windows 12 AI Features
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\AI\Features", "EnhancedSearch", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\AI\Features", "SmartReply", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\AI\Features", "ImageGeneration", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\AI\Features", "VoiceAssistant", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\AI\Features", "DocumentAnalysis", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\AI\Features", "PhotoEnhancement", 0x00010001, 1
+
+[Win12AI_Install.NT.Services]
+AddService = Win12AI, 0x00000002, Win12AI_Service_Inst
+
+[Win12AI_Service_Inst]
+DisplayName    = %Win12AI.SVCDESC%
+ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
+StartType      = 3               ; SERVICE_DEMAND_START
+ErrorControl   = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %13%\win12ai.dll
+LoadOrderGroup = Extended Base
+
+[Strings]
+IHV                    = "Windows 12 ARM64 Project"
+StdMfg                 = "Windows 12 ARM64 Project"
+DiskId1                = "Windows 12 AI Features Installation Disk #1"
+DeviceDesc             = "Windows 12 AI Features"
+Win12AI.SVCDESC        = "Windows 12 AI Service"
+

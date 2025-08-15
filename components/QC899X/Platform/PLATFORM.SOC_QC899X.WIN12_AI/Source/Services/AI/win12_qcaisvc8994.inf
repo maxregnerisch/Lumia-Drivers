@@ -1,0 +1,91 @@
+;
+; Windows 12 Qualcomm AI Service
+;
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = System
+ClassGuid   = {4D36E97D-E325-11CE-BFC1-08002BE10318}
+Provider    = %IHV%
+DriverVer   = 08/15/2025,1.0.0.0
+CatalogFile = win12_qcaisvc8994.cat
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+System32_Dir = 11
+AI_Dir = 11, "\drivers\AI"
+
+[SourceDisksNames]
+0 = %DiskId1%
+
+[SourceDisksFiles]
+win12_qcaisvc8994.dll = 0,,
+win12_qcaiservice8994.dll = 0,,
+win12_qcaiconfig8994.xml = 0,,
+
+;*****************************************
+; Windows 12 Qualcomm AI Service Install Section
+;*****************************************
+
+[Manufacturer]
+%StdMfg% = Standard,NTARM64
+
+[Standard.NTARM64]
+%DeviceDesc% = Win12QCAI_Install, ACPI\QCOM1018
+
+[Win12QCAI_Install.NT]
+CopyFiles = System32_Files
+CopyFiles = AI_Files
+AddReg = Win12QCAI_AddReg
+
+[System32_Files]
+win12_qcaisvc8994.dll
+win12_qcaiservice8994.dll
+
+[AI_Files]
+win12_qcaiconfig8994.xml
+
+[Win12QCAI_AddReg]
+; Windows 12 Qualcomm AI Service Settings
+HKLM, "SOFTWARE\Qualcomm\Windows\AI", "Enabled", 0x00010001, 1
+HKLM, "SOFTWARE\Qualcomm\Windows\AI", "ConfigPath", 0x0000000, "%11%\drivers\AI\win12_qcaiconfig8994.xml"
+HKLM, "SOFTWARE\Qualcomm\Windows\AI", "ServicePath", 0x0000000, "%11%\win12_qcaiservice8994.dll"
+
+; Windows 12 Qualcomm AI Service Features
+HKLM, "SOFTWARE\Qualcomm\Windows\AI\Features", "NPUAcceleration", 0x00010001, 1
+HKLM, "SOFTWARE\Qualcomm\Windows\AI\Features", "DSPAcceleration", 0x00010001, 1
+HKLM, "SOFTWARE\Qualcomm\Windows\AI\Features", "GPUAcceleration", 0x00010001, 1
+HKLM, "SOFTWARE\Qualcomm\Windows\AI\Features", "CPUFallback", 0x00010001, 1
+HKLM, "SOFTWARE\Qualcomm\Windows\AI\Features", "PowerOptimization", 0x00010001, 1
+HKLM, "SOFTWARE\Qualcomm\Windows\AI\Features", "ThermalManagement", 0x00010001, 1
+HKLM, "SOFTWARE\Qualcomm\Windows\AI\Features", "DynamicPerformance", 0x00010001, 1
+
+; Windows 12 Qualcomm AI Service Models
+HKLM, "SOFTWARE\Qualcomm\Windows\AI\Models", "ImageRecognition", 0x00010001, 1
+HKLM, "SOFTWARE\Qualcomm\Windows\AI\Models", "NaturalLanguageProcessing", 0x00010001, 1
+HKLM, "SOFTWARE\Qualcomm\Windows\AI\Models", "SpeechRecognition", 0x00010001, 1
+HKLM, "SOFTWARE\Qualcomm\Windows\AI\Models", "ObjectDetection", 0x00010001, 1
+HKLM, "SOFTWARE\Qualcomm\Windows\AI\Models", "FaceRecognition", 0x00010001, 1
+HKLM, "SOFTWARE\Qualcomm\Windows\AI\Models", "VoiceAssistant", 0x00010001, 1
+HKLM, "SOFTWARE\Qualcomm\Windows\AI\Models", "ImageGeneration", 0x00010001, 1
+HKLM, "SOFTWARE\Qualcomm\Windows\AI\Models", "TextGeneration", 0x00010001, 1
+
+[Win12QCAI_Install.NT.Services]
+AddService = Win12QCAI, 0x00000002, Win12QCAI_Service_Inst
+
+[Win12QCAI_Service_Inst]
+DisplayName    = %Win12QCAI.SVCDESC%
+ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
+StartType      = 3               ; SERVICE_DEMAND_START
+ErrorControl   = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %13%\win12_qcaisvc8994.dll
+LoadOrderGroup = Extended Base
+
+[Strings]
+IHV                    = "Qualcomm Technologies, Inc."
+StdMfg                 = "Qualcomm Technologies, Inc."
+DiskId1                = "Windows 12 Qualcomm AI Service Installation Disk #1"
+DeviceDesc             = "Windows 12 Qualcomm AI Service"
+Win12QCAI.SVCDESC      = "Windows 12 Qualcomm AI Service"
+

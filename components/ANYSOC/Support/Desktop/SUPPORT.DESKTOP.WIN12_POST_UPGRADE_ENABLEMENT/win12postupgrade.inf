@@ -1,0 +1,92 @@
+;
+; Windows 12 Post Upgrade Enablement
+;
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = System
+ClassGuid   = {4D36E97D-E325-11CE-BFC1-08002BE10318}
+Provider    = %IHV%
+DriverVer   = 08/15/2025,1.0.0.0
+CatalogFile = win12postupgrade.cat
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+System32_Dir = 11
+PostUpgrade_Dir = 11, "\drivers\PostUpgrade"
+
+[SourceDisksNames]
+0 = %DiskId1%
+
+[SourceDisksFiles]
+win12postupgrade.dll = 0,,
+win12postupgradeservice.dll = 0,,
+win12postupgradeconfig.xml = 0,,
+
+;*****************************************
+; Windows 12 Post Upgrade Enablement Install Section
+;*****************************************
+
+[Manufacturer]
+%StdMfg% = Standard,NTARM64
+
+[Standard.NTARM64]
+%DeviceDesc% = Win12PostUpgrade_Install, ACPI\MSHW1017
+
+[Win12PostUpgrade_Install.NT]
+CopyFiles = System32_Files
+CopyFiles = PostUpgrade_Files
+AddReg = Win12PostUpgrade_AddReg
+
+[System32_Files]
+win12postupgrade.dll
+win12postupgradeservice.dll
+
+[PostUpgrade_Files]
+win12postupgradeconfig.xml
+
+[Win12PostUpgrade_AddReg]
+; Windows 12 Post Upgrade Enablement Settings
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\PostUpgrade", "Enabled", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\PostUpgrade", "ConfigPath", 0x0000000, "%11%\drivers\PostUpgrade\win12postupgradeconfig.xml"
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\PostUpgrade", "ServicePath", 0x0000000, "%11%\win12postupgradeservice.dll"
+
+; Windows 12 Post Upgrade Enablement Features
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\PostUpgrade\Features", "AIFeatures", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\PostUpgrade\Features", "EnhancedSecurity", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\PostUpgrade\Features", "EnhancedPerformance", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\PostUpgrade\Features", "EnhancedBattery", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\PostUpgrade\Features", "EnhancedDisplay", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\PostUpgrade\Features", "EnhancedCamera", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\PostUpgrade\Features", "EnhancedAudio", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\PostUpgrade\Features", "EnhancedConnectivity", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\PostUpgrade\Features", "EnhancedUI", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\PostUpgrade\Features", "EnhancedApps", 0x00010001, 1
+
+; Windows 12 Post Upgrade Enablement Status
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\PostUpgrade\Status", "UpgradeCompleted", 0x00010001, 1
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\PostUpgrade\Status", "UpgradeDate", 0x0000000, "08/15/2025"
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\PostUpgrade\Status", "UpgradeVersion", 0x0000000, "Windows 12 ARM64 24H2"
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\PostUpgrade\Status", "UpgradeBuildNumber", 0x0000000, "26052.1000"
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\PostUpgrade\Status", "PreviousVersion", 0x0000000, "Windows 11 ARM64 23H2"
+HKLM, "SOFTWARE\Microsoft\Windows\CurrentVersion\PostUpgrade\Status", "PreviousBuildNumber", 0x0000000, "22631.3447"
+
+[Win12PostUpgrade_Install.NT.Services]
+AddService = Win12PostUpgrade, 0x00000002, Win12PostUpgrade_Service_Inst
+
+[Win12PostUpgrade_Service_Inst]
+DisplayName    = %Win12PostUpgrade.SVCDESC%
+ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
+StartType      = 3               ; SERVICE_DEMAND_START
+ErrorControl   = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %13%\win12postupgrade.dll
+LoadOrderGroup = Extended Base
+
+[Strings]
+IHV                    = "Windows 12 ARM64 Project"
+StdMfg                 = "Windows 12 ARM64 Project"
+DiskId1                = "Windows 12 Post Upgrade Enablement Installation Disk #1"
+DeviceDesc             = "Windows 12 Post Upgrade Enablement"
+Win12PostUpgrade.SVCDESC = "Windows 12 Post Upgrade Enablement Service"
+

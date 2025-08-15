@@ -1,0 +1,95 @@
+;
+; Windows 12 Qualcomm Copilot Service
+;
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = System
+ClassGuid   = {4D36E97D-E325-11CE-BFC1-08002BE10318}
+Provider    = %IHV%
+DriverVer   = 08/15/2025,1.0.0.0
+CatalogFile = win12_qccopilot8994.cat
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+System32_Dir = 11
+Copilot_Dir = 11, "\drivers\Copilot"
+
+[SourceDisksNames]
+0 = %DiskId1%
+
+[SourceDisksFiles]
+win12_qccopilot8994.dll = 0,,
+win12_qccopilotservice8994.dll = 0,,
+win12_qccopilotconfig8994.xml = 0,,
+
+;*****************************************
+; Windows 12 Qualcomm Copilot Service Install Section
+;*****************************************
+
+[Manufacturer]
+%StdMfg% = Standard,NTARM64
+
+[Standard.NTARM64]
+%DeviceDesc% = Win12QCCopilot_Install, ACPI\QCOM1020
+
+[Win12QCCopilot_Install.NT]
+CopyFiles = System32_Files
+CopyFiles = Copilot_Files
+AddReg = Win12QCCopilot_AddReg
+
+[System32_Files]
+win12_qccopilot8994.dll
+win12_qccopilotservice8994.dll
+
+[Copilot_Files]
+win12_qccopilotconfig8994.xml
+
+[Win12QCCopilot_AddReg]
+; Windows 12 Qualcomm Copilot Service Settings
+HKLM, "SOFTWARE\Qualcomm\Windows\Copilot", "Enabled", 0x00010001, 1
+HKLM, "SOFTWARE\Qualcomm\Windows\Copilot", "ConfigPath", 0x0000000, "%11%\drivers\Copilot\win12_qccopilotconfig8994.xml"
+HKLM, "SOFTWARE\Qualcomm\Windows\Copilot", "ServicePath", 0x0000000, "%11%\win12_qccopilotservice8994.dll"
+
+; Windows 12 Qualcomm Copilot Service Features
+HKLM, "SOFTWARE\Qualcomm\Windows\Copilot\Features", "VoiceActivation", 0x00010001, 1
+HKLM, "SOFTWARE\Qualcomm\Windows\Copilot\Features", "ScreenAnalysis", 0x00010001, 1
+HKLM, "SOFTWARE\Qualcomm\Windows\Copilot\Features", "ContextAwareness", 0x00010001, 1
+HKLM, "SOFTWARE\Qualcomm\Windows\Copilot\Features", "NaturalLanguageProcessing", 0x00010001, 1
+HKLM, "SOFTWARE\Qualcomm\Windows\Copilot\Features", "ImageGeneration", 0x00010001, 1
+HKLM, "SOFTWARE\Qualcomm\Windows\Copilot\Features", "TextGeneration", 0x00010001, 1
+HKLM, "SOFTWARE\Qualcomm\Windows\Copilot\Features", "CodeGeneration", 0x00010001, 1
+HKLM, "SOFTWARE\Qualcomm\Windows\Copilot\Features", "DocumentAnalysis", 0x00010001, 1
+HKLM, "SOFTWARE\Qualcomm\Windows\Copilot\Features", "SmartReply", 0x00010001, 1
+HKLM, "SOFTWARE\Qualcomm\Windows\Copilot\Features", "SmartActions", 0x00010001, 1
+HKLM, "SOFTWARE\Qualcomm\Windows\Copilot\Features", "SystemAutomation", 0x00010001, 1
+HKLM, "SOFTWARE\Qualcomm\Windows\Copilot\Features", "AppIntegration", 0x00010001, 1
+
+; Windows 12 Qualcomm Copilot Service Privacy
+HKLM, "SOFTWARE\Qualcomm\Windows\Copilot\Privacy", "LocalProcessing", 0x00010001, 1
+HKLM, "SOFTWARE\Qualcomm\Windows\Copilot\Privacy", "DataCollection", 0x00010001, 0
+HKLM, "SOFTWARE\Qualcomm\Windows\Copilot\Privacy", "PrivacyMode", 0x00010001, 1
+HKLM, "SOFTWARE\Qualcomm\Windows\Copilot\Privacy", "SensitiveDataFiltering", 0x00010001, 1
+HKLM, "SOFTWARE\Qualcomm\Windows\Copilot\Privacy", "UserConsent", 0x00010001, 1
+HKLM, "SOFTWARE\Qualcomm\Windows\Copilot\Privacy", "DataRetention", 0x00010001, 7
+HKLM, "SOFTWARE\Qualcomm\Windows\Copilot\Privacy", "AnonymousUsage", 0x00010001, 1
+
+[Win12QCCopilot_Install.NT.Services]
+AddService = Win12QCCopilot, 0x00000002, Win12QCCopilot_Service_Inst
+
+[Win12QCCopilot_Service_Inst]
+DisplayName    = %Win12QCCopilot.SVCDESC%
+ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
+StartType      = 3               ; SERVICE_DEMAND_START
+ErrorControl   = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %13%\win12_qccopilot8994.dll
+LoadOrderGroup = Extended Base
+
+[Strings]
+IHV                    = "Qualcomm Technologies, Inc."
+StdMfg                 = "Qualcomm Technologies, Inc."
+DiskId1                = "Windows 12 Qualcomm Copilot Service Installation Disk #1"
+DeviceDesc             = "Windows 12 Qualcomm Copilot Service"
+Win12QCCopilot.SVCDESC = "Windows 12 Qualcomm Copilot Service"
+
